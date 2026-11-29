@@ -1,0 +1,156 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 30px 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg, #ff4fa3, #a832a8, #5b176e);
+    color: #fff;
+}
+
+.contenedor {
+    width: 100%;
+    max-width: 500px;
+}
+
+.formulario {
+    padding: 30px;
+    background: linear-gradient(#211329, #211329) padding-box,
+                linear-gradient(135deg, #ff8ac7, #c45bff, #ff4fa3) border-box;
+    border: 3px solid transparent;
+    border-radius: 22px;
+    box-shadow: 0 12px 35px rgba(30, 0, 35, 0.35);
+}
+
+h1 {
+    margin: 0 0 8px;
+    text-align: center;
+    color: #ff9bd1;
+    font-size: 27px;
+}
+
+.instruccion {
+    margin: 0 0 25px;
+    text-align: center;
+    color: #e8cce8;
+}
+
+.campo {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    margin-bottom: 7px;
+    color: #ffd2eb;
+    font-weight: bold;
+}
+
+.entrada {
+    position: relative;
+}
+
+input {
+    width: 100%;
+    padding: 12px 45px 12px 13px;
+    border: 2px solid #9b5a9b;
+    border-radius: 10px;
+    outline: none;
+    background: #38213f;
+    color: #fff;
+    font-size: 16px;
+}
+
+input::placeholder {
+    color: #c6a9c9;
+}
+
+input:focus {
+    border-color: #ff8ac7;
+    box-shadow: 0 0 0 3px rgba(255, 138, 199, 0.15);
+}
+
+input.correcto {
+    border-color: #45d483;
+}
+
+input.incorrecto {
+    border-color: #ff657a;
+}
+
+.estado {
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    transform: translateY(-50%);
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.estado.correcto {
+    color: #45e08b;
+}
+
+.estado.incorrecto {
+    color: #ff657a;
+}
+
+.ayuda {
+    display: block;
+    margin-top: 5px;
+    color: #cdb5d1;
+    font-size: 12px;
+}
+
+button {
+    width: 100%;
+    margin-top: 8px;
+    padding: 13px;
+    border: 0;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #ff69b4, #b65cff);
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    filter: brightness(1.08);
+}
+
+button:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+}
+
+.mensaje {
+    min-height: 22px;
+    margin: 15px 0 0;
+    text-align: center;
+    font-weight: bold;
+}
+
+.mensaje.exito {
+    color: #70f0a5;
+}
+
+.mensaje.error {
+    color: #ff8b9a;
+}
+
+@media (max-width: 420px) {
+    .formulario {
+        padding: 22px 18px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+}
