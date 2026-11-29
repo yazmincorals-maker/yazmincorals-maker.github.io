@@ -1,0 +1,233 @@
+/* Estilos de Redify: diseño inspirado en Spotify */
+:root {
+    --fondo: #8e35ef;
+    --panel: #893bff;
+    --panel-claro: #f9b7ff;
+    --rojo: #7f38ec;
+    --rojo-claro: #f9b7ff;
+    --texto: #57feff;
+    --texto-suave: #6afb92;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #21132b, var(--fondo) 60%, #321827);
+    color: var(--texto);
+    font-family: Arial, Helvetica, sans-serif;
+    padding-bottom: 100px;
+}
+
+#menu-toggle {
+    position: fixed;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.btn-menu {
+    position: fixed;
+    z-index: 20;
+    top: 16px;
+    left: 16px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--rojo);
+    color: #251322;
+    font-size: 25px;
+    cursor: pointer;
+    box-shadow: 0 5px 18px #0004;
+}
+
+.sidebar {
+    position: fixed;
+    z-index: 15;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 260px;
+    padding: 76px 18px 25px;
+    overflow-y: auto;
+    background: #1b1222;
+    border-right: 1px solid #ffffff12;
+    transform: translateX(-105%);
+    transition: transform .28s ease;
+    box-shadow: 10px 0 30px #0003;
+}
+
+#menu-toggle:checked ~ .sidebar { transform: translateX(0); }
+#menu-toggle:focus-visible + .btn-menu { outline: 3px solid white; outline-offset: 3px; }
+
+.logo h2 {
+    margin: 0 0 25px;
+    color: var(--rojo-claro);
+    font-size: 25px;
+}
+
+.menu { display: flex; flex-direction: column; gap: 8px; }
+.menu a {
+    display: block;
+    padding: 12px;
+    border-radius: 10px;
+    color: var(--texto-suave);
+    text-decoration: none;
+    transition: background .2s, color .2s;
+}
+.menu a:hover, .menu a.activo {
+    background: var(--panel-claro);
+    color: var(--texto);
+}
+
+.playlist-lista {
+    margin-top: 28px;
+    padding: 14px 12px;
+    border-top: 1px solid #ffffff18;
+    color: var(--texto-suave);
+}
+.playlist-lista p { font-weight: bold; color: var(--rojo-claro); }
+.playlist-lista ul { padding-left: 20px; line-height: 2; }
+
+.contenido {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 28px clamp(18px, 4vw, 55px);
+    transition: margin-left .28s ease;
+}
+.top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-left: 48px;
+}
+.top-bar h1 { font-size: clamp(25px, 4vw, 36px); margin: 0 0 25px; }
+.btn-perfil {
+    width: 42px;
+    height: 42px;
+    margin-bottom: 25px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--rojo-claro);
+    color: #291526;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.cards-rapidas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+.card-mini {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    overflow: hidden;
+    border-radius: 9px;
+    background: #ffffff12;
+    font-weight: bold;
+    transition: background .2s, transform .2s;
+}
+.card-mini:hover { background: #ffffff22; transform: translateY(-2px); }
+.card-mini img { width: 70px; height: 70px; object-fit: cover; }
+.card-mini span { padding-right: 8px; }
+
+.titulo-seccion { margin: 32px 0 18px; font-size: 24px; }
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+.card {
+    min-width: 0;
+    padding: 15px;
+    border-radius: 12px;
+    background: #ffffff0b;
+    transition: background .2s, transform .2s;
+}
+.card:hover { background: #ffffff16; transform: translateY(-3px); }
+.card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 8px;
+}
+.card h3 { margin: 14px 0 7px; font-size: 16px; }
+.card p { margin: 0; color: var(--texto-suave); font-size: 14px; line-height: 1.45; }
+
+.player {
+    position: fixed;
+    z-index: 25;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    min-height: 82px;
+    display: grid;
+    grid-template-columns: minmax(180px, 1fr) minmax(220px, 1.5fr) minmax(120px, 1fr);
+    align-items: center;
+    gap: 20px;
+    padding: 12px 22px;
+    background: #170f1df2;
+    border-top: 1px solid #ffffff20;
+    backdrop-filter: blur(12px);
+}
+.song-info { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.song-info img { width: 52px; height: 52px; object-fit: cover; border-radius: 6px; }
+.song-info strong { font-size: 13px; }
+.song-info p { margin: 5px 0 0; color: var(--texto-suave); font-size: 12px; }
+.song-info > span { margin-left: 5px; }
+.player-controls { width: 100%; max-width: 520px; justify-self: center; }
+.control-buttons { display: flex; align-items: center; justify-content: center; gap: 16px; }
+.control-buttons button {
+    border: 0;
+    background: transparent;
+    color: var(--texto-suave);
+    font-size: 17px;
+    cursor: pointer;
+}
+.control-buttons button:hover { color: white; }
+.control-buttons .play-button {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--rojo-claro);
+    color: #241322;
+}
+.progress-row { display: flex; align-items: center; gap: 9px; margin-top: 8px; color: var(--texto-suave); font-size: 10px; }
+.progress-track, .volume-track { height: 4px; overflow: hidden; border-radius: 5px; background: #ffffff35; }
+.progress-track { flex: 1; }
+.progress-fill { width: 28%; height: 100%; border-radius: inherit; background: var(--rojo); }
+.player-extra { display: flex; justify-content: flex-end; align-items: center; gap: 10px; color: var(--texto-suave); }
+.volume-track { width: 90px; }
+.volume-track div { width: 65%; height: 100%; background: var(--rojo-claro); }
+
+@media (min-width: 1000px) {
+    #menu-toggle:checked ~ .contenido { margin-left: 130px; width: calc(100% - 130px); }
+}
+@media (max-width: 800px) {
+    .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cards-rapidas { grid-template-columns: 1fr; }
+    .card-mini img { width: 58px; height: 58px; }
+    .player { grid-template-columns: 1fr auto; gap: 12px; padding: 10px 12px; }
+    .player-controls { grid-column: 1 / -1; grid-row: 2; max-width: none; }
+    .player-extra { display: none; }
+    body { padding-bottom: 145px; }
+}
+@media (max-width: 420px) {
+    .contenido { padding: 22px 12px; }
+    .top-bar { padding-left: 52px; }
+    .top-bar h1 { font-size: 24px; }
+    .cards-grid { gap: 10px; }
+    .card { padding: 10px; }
+    .control-buttons { gap: 12px; }
+    .song-info img { width: 42px; height: 42px; }
+}
